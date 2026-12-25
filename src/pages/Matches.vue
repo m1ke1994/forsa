@@ -1,0 +1,7 @@
+<script setup>
+import {ref,computed} from 'vue'
+const filter=ref('all')
+const games=[{date:'23.12.2025',season:'2025/26',home:'Форса',away:'Динамо',result:'Нет опубликованного результата'}]
+const shown=computed(()=>games.filter(g=>filter.value==='all'||g.season===filter.value))
+</script>
+<template><section class="section page-intro"><div class="page-heading"><p class="eyebrow">МАТЧИ · АРХИВ</p><h1>История <em>матчей.</em></h1><p>Архив встреч клуба и путь команды по сезонам. Результаты добавляются только по подтверждённым данным.</p></div><div class="filters"><button :class="{active:filter==='all'}" @click="filter='all'">Все</button><button :class="{active:filter==='2025/26'}" @click="filter='2025/26'">2025/26</button><button :class="{active:filter==='2026/27'}" @click="filter='2026/27'">2026/27</button></div><article v-for="game in shown" :key="game.date" class="match-panel"><p class="eyebrow">{{game.date}} · {{game.season}}</p><div class="match-teams"><div><img src="/images/crest.webp" alt="" width="68" height="82"><strong>{{game.home}}</strong></div><span>VS</span><div><div class="opponent-mark">Д</div><strong>{{game.away}}</strong></div></div><p>{{game.result}}</p><a class="btn outline" href="https://fcforsa.ru/matchi">Официальный архив ↗</a></article><div v-if="!shown.length" class="panel"><h3>Матчи ещё не добавлены</h3><p>В этом сезоне нет подтверждённых записей в нашем архиве. Актуальное расписание уточняйте у клуба.</p></div><RouterLink class="text-btn" to="/seasons">Все сезоны →</RouterLink></section></template>
