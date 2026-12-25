@@ -1,0 +1,131 @@
+/* FORSA — editorial edition. Art direction: film, warm metals, quiet typography. */
+:root{--bg:#0e1010;--black:#0b0d0d;--panel:#171917;--white:#f5f2e9;--gold:#d8b77c;--light-gold:#e9d8b3;--line:#c5b28a25;--muted:#b7b7ad}
+body{background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--white)}
+h1,h2{font-weight:600;letter-spacing:-.05em;line-height:1.04}
+h1 em,h2 em{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-style:italic;letter-spacing:-.06em;color:#e3c898}
+h2{font-size:clamp(43px,5.8vw,84px)}
+h3{font-weight:600}
+p{color:#b9bbb3;line-height:1.7}
+.eyebrow,.film-scene-label{font-size:12px;letter-spacing:.17em;font-weight:600;color:#d9bd8a}
+.eyebrow .live-dot{display:none}
+header{background:#0b0d0dd9;border-bottom:1px solid #e5dfc219;padding:0 5.2%;backdrop-filter:blur(20px)}
+header nav a{font-size:13px;font-weight:500;letter-spacing:.01em;text-transform:none;color:#b9b9b0}
+header .brand{font-weight:700;letter-spacing:.12em}
+header .brand small{font-weight:400;letter-spacing:.1em;color:#b4a58c}
+header .phone{font-weight:500;color:#e5e0d4}
+.crest{filter:none}
+.btn{clip-path:none;border-radius:5px;font-weight:600;letter-spacing:0;min-height:51px;transition:background .3s,transform .3s,box-shadow .3s}
+.gold{background:#dec598;color:#14130e;border-color:#dec598}
+.gold:hover{background:#f3dfb7;box-shadow:0 5px 25px #e0c29624;transform:translateY(-2px)}
+.outline,.film-outline{border-color:#e4d7b64f;color:#f0e5ce;background:#10121055;backdrop-filter:blur(10px)}
+.progress{height:2px;box-shadow:none;background:#d9bd8a}
+.film-intro{background:#0b0d0d}
+.film-screen{align-items:flex-end;padding:100px 6% 145px}
+.film-vignette{background:linear-gradient(0deg,#080a0a 0%,#080a0ae0 14%,#080a0a5c 43%,#080a0a00 72%),linear-gradient(90deg,#080a0a65,transparent 70%),linear-gradient(180deg,#0b0d0d92,transparent 24%)}
+.film-shot .shot-image{filter:saturate(.76) contrast(.96);background-position:center 42%}
+.film-frame,.film-bars,.film-side{display:none}
+.film-copy{width:min(720px,72%);text-shadow:0 2px 22px #0007}
+.film-copy h1{font-size:clamp(68px,8.35vw,126px);font-weight:600;line-height:.98;letter-spacing:-.064em;text-transform:none;margin:17px 0 0;filter:none}
+.film-copy h1 em{background:none;color:#e9d0a6;font-weight:400;font-style:italic;letter-spacing:-.07em}
+.film-title-wrap{overflow:visible;padding-bottom:5px}
+.film-copy p{font-size:17px;color:#dddcd3;max-width:480px;margin:9px 0 24px;text-wrap:pretty;line-height:1.55}
+.film-scene-label{color:#e2c99d;letter-spacing:.18em}
+.film-hud{left:6%;right:6%;bottom:26px;align-items:center;gap:22px;border-top:1px solid #c9c7af31;padding-top:16px}
+.film-progress-label{font-weight:500;letter-spacing:-.04em;font-size:26px;color:#eedfc5}
+.film-progress-label span:nth-child(2){color:#9e9d91}
+.chapter-steps{max-width:490px;gap:14px}
+.chapter-steps button{position:relative;font-size:12px;letter-spacing:.015em;text-transform:none;color:#c4c6bc;display:grid;grid-template-columns:66px 1fr;grid-template-rows:auto 2px;align-items:center;column-gap:9px;row-gap:5px}
+.chapter-thumb{width:66px;height:36px;border-radius:3px;background-size:cover;background-position:center;filter:brightness(.62) saturate(.72);border:1px solid #e0c69d22;transition:.3s}
+.chapter-steps button.current .chapter-thumb,.chapter-steps button:hover .chapter-thumb{filter:brightness(1) saturate(.85);border-color:#d6bd89}
+.chapter-steps b{font-weight:500}
+.chapter-steps i{grid-column:1/-1;background:#e4d8c51e;height:1px}
+.chapter-steps i:after{background:#d7ba88}
+.film-scroll{font-size:10px;letter-spacing:.08em;color:#b0b0a7}
+#film-particles{opacity:.42}
+.section{max-width:1440px;padding:110px 6% 100px;border-bottom:1px solid #c7bca31a}
+.section-heading{margin-bottom:43px;gap:40px}
+.section-heading h2{margin-top:13px}
+.section-heading p{max-width:355px;font-size:16px}
+.cin-squad{background:#101312;border:0}
+.arena-backdrop{background:linear-gradient(180deg,#101312ed,#111612ef 48%,#101312),url('stadium.webp') center/cover}
+.arena-glow{background:radial-gradient(ellipse at 68% 50%,#b5b28d11,transparent 70%)}
+.squad-sticky{padding:27px 6% 24px}
+.squad-head{margin-bottom:20px}
+.squad-head h2{font-size:clamp(41px,5vw,71px)}
+.squad-head-meta p{font-size:13px;color:#bdc0b4}
+.arena-layout{grid-template-columns:210px minmax(0,1fr);gap:22px}
+.arena-sidebar{background:#171b19;border:1px solid #d6c6a324;border-radius:10px;padding:21px}
+.arena-club{border-color:#dad5bc28}
+.arena-club b{font-weight:600}
+.arena-club small{color:#a7ab9e}
+.arena-stat strong,.arena-stat.smaller strong{font-weight:500;color:#e3cda5;letter-spacing:-.055em}
+.arena-stat>span,.arena-status-line{font-weight:500;letter-spacing:.06em;color:#b2b5a9}
+.arena-stat.smaller strong span{color:#898f83}
+.lineup-view,.field-controls button{border:1px solid #d8c39b47;border-radius:4px;background:transparent;color:#e4d2b1;font-weight:500}
+.squad-formations button,.collection-filters button{background:transparent;border:1px solid #d3c3a134;border-radius:5px;color:#c8cdc3;font-weight:500;padding:10px 18px;transition:.25s}
+.squad-formations button.selected,.collection-filters button.selected{background:#dfc7a0;color:#141712;border-color:#dfc7a0}
+.field-viewport{border-radius:12px;background:radial-gradient(ellipse at 50% 50%,#26372b,#141b17 75%);border:1px solid #c1c5a02c}
+.field-viewport:before{opacity:.35}
+.field-plane{border:1px solid #d9e3ce51;background:repeating-linear-gradient(0deg,#24382d 0 10%,#2b4034 10% 20%);box-shadow:0 10px 40px #0005,0 0 40px #a0b79b13}
+.field-lines,.field-area,.field-goal,.field-circle,.field-half{border-color:#d9e3ce50}
+.field-card-edge,.field-card-inner{border-radius:7px;clip-path:polygon(0 0,100% 0,100% 86%,50% 100%,0 86%)}
+.field-card-edge{background:linear-gradient(145deg,#eddbaf,#9d8353 55%,#c2af84)}
+.field-card-inner{background:#141611}
+.field-number,.field-position{color:#f2e5cf;font-weight:600}
+.cin-collection{padding-top:110px;background:radial-gradient(ellipse at 50% 20%,#c3ab8110,transparent 58%)}
+.cin-collection .section-heading h2{font-size:clamp(50px,6.6vw,92px)}
+.collection-controls{margin-bottom:32px}
+.collection-controls>span{font-size:12px;font-weight:500;color:#a6a99d}
+.collection-grid{gap:34px 20px}
+.xi-slot{flex-basis:calc((100% - 60px)/4);max-width:315px;transform:translateY(38px) rotateY(38deg) scale(.96)}
+.xi-tilt{aspect-ratio:.77}
+.xi-face,.xi-inner{clip-path:none;border-radius:12px}
+.xi-face{background:linear-gradient(145deg,#c7b58b,#665a43 45%,#ad9872 100%)}
+.xi-inner{background:radial-gradient(ellipse at 65% 20%,#363426,#141714 65%);border-radius:11px}
+.xi-inner:after{background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#fff1c32b,transparent 50%);opacity:.5}
+.xi-portrait{inset:8% 0 17%;mask-image:linear-gradient(0deg,transparent 0%,black 25%,black 93%,transparent);filter:saturate(.72)}
+.xi-rating{font-size:clamp(36px,4.2vw,58px);color:#e9d7b6;font-weight:600;top:7%;left:8%}
+.xi-rating small{font-size:12px;color:#d8c9a9;font-weight:500}
+.xi-logo{transform:scale(.62)}
+.xi-info{left:7%;right:7%;bottom:7%}
+.xi-info small{color:#c6b99d;font-size:10px;font-weight:500;letter-spacing:.06em}
+.xi-info strong{font-size:clamp(15px,2vw,25px);font-weight:600;text-transform:none;white-space:normal;letter-spacing:-.035em;color:#f7f2e6;margin:7px 0 11px;text-shadow:0 2px 12px #000}
+.xi-trio{border-color:#e2d6ae38;padding-top:9px}
+.xi-trio span{font-size:10px;font-weight:500;color:#bdbba7}
+.xi-trio b{font-size:18px;color:#e7d6b7;font-weight:600}
+.xi-cta{font-size:14px;font-weight:500;color:#e2ccb0;border-color:#aa98726b;margin-top:8px}
+.xi-back .xi-inner{padding:22px}
+.xi-back strong{font-weight:500}
+.xi-back p{font-size:15px;color:#e0ddce}
+.xi-back small{font-size:11px}
+.cin-interlude .interlude-img{background:linear-gradient(0deg,#0e1010,transparent 32%,#0e101033 68%,#0e1010),linear-gradient(90deg,#0e101080,#0e101055),url('team-xi.webp') center/cover no-repeat;filter:saturate(.65)}
+.interlude-inner h2{font-size:clamp(55px,9vw,125px);line-height:1.03;font-weight:500;text-shadow:0 2px 25px #0007}
+.interlude-inner p{font-size:18px;text-shadow:0 2px 15px #000}
+.about-photo,.program,.coach-card,.event,.review-card,.tactics-board,.location-card{border:1px solid #cec3a530;border-radius:10px;overflow:hidden}
+.about-photo{border:0}
+.program{min-height:385px}
+.program .age,.stats-grid strong{font-weight:500;color:#e1cba5}
+.program h3{font-weight:600}
+.program p{font-size:16px}
+.player-stage{background:#151713;padding:90px 6%}
+.stadium-grid{background:radial-gradient(ellipse at 50% 40%,#d1b9881a,transparent 60%)}
+.stage-watermark{display:none}
+.stage-heading h2{font-size:clamp(44px,5.7vw,80px)}
+.stage-heading p{font-size:16px}
+.card-face,.card-body{clip-path:none;border-radius:12px}
+.card-face{background:linear-gradient(145deg,#c8b78f,#6f6148,#ac9871)}
+.card-body{background:radial-gradient(ellipse at 50% 30%,#3a382d,#141713 75%)}
+.cin-profile{background:#181b18}
+#cin-player-dialog{border-radius:12px;border-color:#b9a98570;overflow:hidden}
+.cin-profile-rating{font-weight:500;color:#eddbb6}
+.cin-profile-content h2{font-weight:500}
+.cin-stat i{background:#b4b5a426}
+.cin-stat i b{background:#d4be96}
+.cin-profile-content .eyebrow{font-size:12px}
+footer{background:#101311}
+@media(min-width:1000px) and (max-height:760px){.film-screen{padding-bottom:118px}.film-copy h1{font-size:clamp(62px,7vw,100px)}.film-hud{bottom:18px}.squad-sticky{padding-top:12px}.squad-head{margin-bottom:12px}.squad-head h2{font-size:48px}}
+@media(max-width:1100px){.arena-layout{grid-template-columns:180px minmax(0,1fr)}.squad-sticky{padding-inline:4%}.xi-slot{flex-basis:calc((100% - 40px)/3)}}
+@media(max-width:850px){.film-screen{padding:80px 5% 140px}.film-copy{width:100%}.film-copy h1{font-size:clamp(62px,11vw,100px)}.film-hud{left:5%;right:5%;gap:15px}.arena-layout{grid-template-columns:1fr}.arena-sidebar{padding:10px 12px}.section{padding:80px 5%}.xi-slot{flex-basis:calc((100% - 40px)/3)}.section-heading p{max-width:100%}}
+@media(max-width:600px){header{padding-inline:4%}.film-screen{padding:78px 6% 117px}.film-copy h1{font-size:clamp(52px,12.5vw,73px);line-height:1.04}.film-copy p{font-size:16px;margin:8px 0 18px;max-width:330px}.film-scene-label{font-size:11px;letter-spacing:.1em}.film-vignette{background:linear-gradient(0deg,#080a0a 4%,#080a0ae8 22%,#080a0a90 43%,transparent 80%),linear-gradient(180deg,#080a0a77,transparent 20%)}.film-hud{bottom:23px;padding-top:12px;gap:13px}.chapter-steps{gap:9px}.chapter-steps button{display:flex;font-size:11px;gap:5px}.chapter-thumb{display:none}.film-progress-label{font-size:23px}.film-actions .btn{font-size:13px}.squad-sticky{padding:40px 4% 24px}.squad-head h2{font-size:44px}.arena-layout{grid-template-columns:1fr;grid-template-rows:auto 510px;gap:12px}.arena-sidebar{padding:11px 9px}.arena-stat>span{font-size:9px}.squad-head-meta p{font-size:13px}.squad-formations button{padding:10px}.section{padding:66px 5%}.section-heading h2,.cin-collection .section-heading h2{font-size:clamp(40px,10.6vw,62px)}.section-heading{margin-bottom:25px}.collection-grid{gap:25px 12px}.xi-slot{flex-basis:calc((100% - 12px)/2)}.xi-rating{font-size:36px}.xi-info strong{font-size:17px}.xi-rating small{font-size:10px}.xi-info small{font-size:9px}.xi-trio b{font-size:15px}.xi-back p{font-size:12px}.xi-cta{font-size:13px}.interlude-inner h2{font-size:59px}.cin-profile-content{padding:22px}.program{min-height:300px}}
+@media(prefers-reduced-motion:reduce){.xi-slot{transform:none!important}}
+.roster-disclosure{display:block;color:#a6a99f;font-size:12px;line-height:1.55;margin-top:12px}
