@@ -3,6 +3,8 @@ import {createRouter,createWebHistory} from 'vue-router'
 import App from './App.vue'
 import './style.css'
 import './editorial.css'
+import './premium.css'
+import {revealGroup,glint} from './premiumMotion'
 import {revealTitle} from './reveal'
 const routes = [
  {path:'/',component:()=>import('./pages/Home.vue'),meta:{title:'Главная'}},
@@ -17,4 +19,4 @@ const routes = [
 ]
 const router=createRouter({history:createWebHistory(),routes,scrollBehavior(to,from,saved){return saved|| (to.hash?{el:to.hash,top:88}:{top:0})}})
 router.afterEach(to=>{document.title='ФК ФОРСА · '+to.meta.title})
-createApp(App).directive('reveal',revealTitle).use(router).mount('#app')
+createApp(App).directive('reveal',revealTitle).directive('cinema-reveal',revealGroup).directive('glint',glint).use(router).mount('#app')

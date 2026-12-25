@@ -1,0 +1,59 @@
+/* Club presentation: cinematic light, editorial structure, selective motion. */
+/* Do not style the walkout or its descendants here. */
+.site-header{background:linear-gradient(110deg,#161a14f6,#0b0e0bf6 70%);box-shadow:0 9px 32px #0003}
+.site-header .header-book{border-radius:4px}
+.site-header .brand img{filter:drop-shadow(0 0 8px #d8bf8d35)}
+.home-overview>.overview-section{position:relative;isolation:isolate}
+.home-overview>.overview-section::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,#bca66b0a,transparent 45%)}
+.home-overview>.overview-section:nth-of-type(even){background:linear-gradient(150deg,#1b211a,#141814 65%)}
+.home-overview>.overview-section:nth-of-type(odd){background:#101410}
+.home-overview>.overview-section>.editorial-title .title-axis::before,.home-overview>.overview-section>.editorial-title .title-axis::after{background:linear-gradient(90deg,transparent,#d8bf8d8c)}
+.home-overview>.overview-section>.editorial-title h2{color:#f4f0e7}
+.overview-nav{border-top-color:#c8b07c55;background:#131811;flex-wrap:wrap;row-gap:8px}
+.overview-nav a{padding:3px 0;border-bottom:1px solid transparent}
+.overview-nav a:hover,.overview-nav a:focus-visible{border-bottom-color:var(--gold)}
+.home-overview .overview-section .panel{background:linear-gradient(145deg,#22271f,#171c16 75%)}
+.home-overview .overview-section .program-grid .panel{border-top:2px solid #a68d5880}
+.home-overview .overview-section .program-grid .panel .eyebrow{font-size:12px;color:var(--gold);letter-spacing:.12em}
+.home-overview .overview-section .full-photo{border-color:#d8bf8d60;box-shadow:0 20px 40px #0004}
+.premium-pending{opacity:0;transform:translateY(20px)}
+.premium-visible{animation:premium-rise 1s cubic-bezier(.16,1,.3,1) both}
+.premium-visible>article,.premium-visible>.staff-preview,.premium-visible>.gallery-card,.premium-visible>.season-link{animation:premium-child 1.12s cubic-bezier(.16,1,.3,1) both}
+.premium-visible>:nth-child(2){animation-delay:.1s}
+.premium-visible>:nth-child(3){animation-delay:.2s}
+@keyframes premium-rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes premium-child{from{opacity:.25;translate:0 11px}to{opacity:1;translate:0 0}}
+.premium-pending:focus-within{opacity:1;transform:none}
+.premium-glint{--glint-x:50%;--glint-y:50%;--tilt-x:0deg;--tilt-y:0deg;position:relative;isolation:isolate;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.premium-glint::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;opacity:0;background:radial-gradient(circle at var(--glint-x) var(--glint-y),#edd19d2b,transparent 60%);transition:opacity .35s ease}
+@media(hover:hover) and (pointer:fine){
+ .premium-glint:hover{transform:perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-3px);border-color:#d8bf8db0;box-shadow:0 10px 28px #0005}
+ .premium-glint:hover::after{opacity:1}
+}
+.home-overview .gallery-card span{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:14px 18px;font-size:14px}
+.home-overview .gallery-card span b{font-size:19px;font-weight:400;color:var(--gold)}
+.home-overview .gallery-card{width:100%;font:inherit}
+.branch-finder{margin:0 auto 24px;max-width:640px}
+.branch-finder label{display:block;color:#dbd5c6;font-size:13px;margin:0 0 8px}
+.branch-search-row{display:flex;gap:12px;align-items:center}
+.branch-search-row input{min-width:0;flex:1;background:#0d110e;border:1px solid #c8b07c55;border-radius:5px;min-height:46px;padding:12px 14px;color:var(--text);outline-offset:3px}
+.branch-search-row span{color:var(--gold);font-size:13px;white-space:nowrap}
+.branch-empty{text-align:center;margin:24px auto;color:var(--muted)}
+.home-overview>.cinematic-finale{min-height:320px;display:flex;justify-content:center;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#0b0e0bcf,#0b0e0b99,#0b0e0bcf),linear-gradient(0deg,#0b0e0b,transparent),url('/images/stadium.webp') center 53%/cover}
+.home-overview>.cinematic-finale .editorial-title{max-width:760px}
+.home-overview>.cinematic-finale .editorial-title h2{font-size:clamp(26px,3vw,40px)}
+.home-overview>.cinematic-finale .editorial-title .section-description{color:#e0d9c8}
+.site-footer{background:linear-gradient(135deg,#141911,#0a0c09 75%);border-top-color:#d8bf8d55}
+@media(max-width:900px){.overview-nav{flex-wrap:nowrap;justify-content:flex-start}}
+@media(max-width:650px){
+ .home-overview>.cinematic-finale{min-height:0;background-position:center}
+ .branch-search-row{gap:8px}.branch-search-row span{font-size:11px}
+ .home-overview .gallery-card span{padding:13px 15px}
+}
+@media(prefers-reduced-motion:reduce){.premium-pending,.premium-visible{opacity:1;transform:none;animation:none}.premium-visible>*{animation:none!important}.premium-glint{transform:none!important}}
+/* A distinct final stadium scene, above alternating section backgrounds. */
+.home-overview>.overview-section.cinematic-finale{
+ background:linear-gradient(90deg,#090c09b8,#090c0966,#090c09b8),linear-gradient(0deg,#090c09 0%,transparent 55%,#090c09a8 100%),url('/images/stadium.webp') center 53%/cover;
+ min-height:clamp(340px,31vw,440px);
+}
+@media(max-width:650px){.home-overview>.overview-section.cinematic-finale{min-height:320px}}
