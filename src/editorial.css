@@ -1,0 +1,152 @@
+/* Editorial presentation only. The arena and its shared card rail are untouched. */
+:root{--content:1200px;--gutter:clamp(20px,5vw,72px);--block-gap:clamp(56px,6.6vw,104px);--grid-gap:clamp(14px,2vw,24px)}
+.home-overview>.overview-section,main>.section:not(.team-end){
+  max-width:none;padding-inline:max(var(--gutter),calc((100% - var(--content))/2));
+  padding-block:var(--block-gap);border-top:1px solid #d8bf8d24;background:#101311;
+}
+.home-overview>.overview-section:nth-of-type(even),main>.section:not(.team-end):nth-of-type(even){
+  background:#161a15;
+}
+main>.section.page-intro{min-height:calc(100svh - var(--head) - 190px);padding-top:clamp(46px,6vw,90px)}
+.editorial-title{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;width:100%;margin:0 auto clamp(28px,4vw,48px)}
+.editorial-title .eyebrow{margin:0;font-size:11px;letter-spacing:.13em;text-transform:none}
+.editorial-title h1,.editorial-title h2{color:var(--text);font-family:inherit;font-weight:600;letter-spacing:-.025em;font-size:clamp(24px,2.4vw,34px);line-height:1.24;margin:0;text-wrap:balance}
+.editorial-title h1 em,.editorial-title h2 em{font-family:inherit;color:inherit;font-style:normal;font-weight:inherit}
+.title-axis{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(12px,2.5vw,34px);width:100%}
+.title-axis::before,.title-axis::after{content:'';height:1px;background:linear-gradient(90deg,transparent,#d8bf8d65)}
+.title-axis::after{transform:scaleX(-1)}
+.editorial-title .section-description,.editorial-title>p:not(.eyebrow){font-size:clamp(14px,1.3vw,16px);line-height:1.6;color:var(--muted);max-width:640px;margin:0 auto}
+.page-heading.editorial-title h1{width:100%;display:flex;align-items:center;justify-content:center;gap:24px;text-wrap:balance}
+.page-heading.editorial-title h1::before,.page-heading.editorial-title h1::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#d8bf8d65)}
+.page-heading.editorial-title h1::after{transform:scaleX(-1)}
+.title-pending{opacity:0;transform:translateY(17px)}
+.title-visible{animation:editorial-reveal 1.05s cubic-bezier(.16,1,.3,1) both}
+@keyframes editorial-reveal{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+.overview-nav{padding:18px var(--gutter);gap:clamp(16px,2vw,30px);justify-content:safe center;background:#151914;scrollbar-width:thin}
+.overview-nav a{font-size:12px;color:#d9d4c6;font-weight:500;line-height:1.5}
+.overview-nav a:hover,.overview-nav a:focus-visible{color:var(--gold)}
+.home-overview>.overview-section{scroll-margin-top:12px}
+.home-overview .overview-section>.text-btn{display:table;margin:28px auto 0;text-align:center}
+.home-overview>.overview-arena-end{max-width:none;padding-inline:max(var(--gutter),calc((100% - var(--content))/2))}
+.overview-section .split-feature,main>.section .split-feature{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap);align-items:center}
+.overview-section .split-feature>div,main>.section .split-feature>div{padding:0 clamp(0px,2vw,24px) 0 0}
+.overview-section .split-feature h3,main>.section .split-feature h3{font-size:clamp(22px,2.1vw,30px);font-weight:600;letter-spacing:-.025em;margin-bottom:12px}
+.overview-section .split-feature .full-photo,main>.section .split-feature .full-photo{max-height:430px;aspect-ratio:3/2;background:#101411;object-fit:contain}
+.overview-section .figures,main>.section .figures{grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:0;padding:16px 0}
+.overview-section .figures>div+div,main>.section .figures>div+div{border-left:1px solid var(--line)}
+.overview-section .figures b,main>.section .figures b{font-size:clamp(25px,3vw,38px);font-variant-numeric:tabular-nums}
+.overview-section .program-grid,main>.section .program-grid,.overview-section .branch-grid,.overview-section .gallery-grid,.overview-staff,.alumni-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap)}
+.overview-section .panel,main>.section .panel{border-radius:8px;background:#1a1e18;padding:clamp(18px,2.2vw,28px);box-shadow:none}
+.overview-section .program-grid .panel,main>.section .program-grid .panel,.overview-section .branch-grid .panel,main>.section .branch-grid .panel{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px}
+.overview-section .program-grid .panel h3,main>.section .program-grid .panel h3,.overview-section .branch-grid .panel h3,main>.section .branch-grid .panel h3{font-size:clamp(18px,1.6vw,22px);line-height:1.35;margin:0;letter-spacing:-.02em}
+.overview-section .program-grid .panel p,main>.section .program-grid .panel p{font-size:14px;line-height:1.55;margin:0 0 8px}
+.overview-section .program-grid .panel .text-btn,main>.section .program-grid .panel .text-btn,.overview-section .branch-grid .panel .text-btn,main>.section .branch-grid .panel .btn{margin-top:auto}
+.overview-section .program-grid .eyebrow,main>.section .program-grid .eyebrow,.overview-section .branch-grid .eyebrow,main>.section .branch-grid .eyebrow{margin:0;font-size:11px}
+.overview-programs{margin-top:var(--grid-gap)}
+.overview-staff{margin:0}
+.overview-staff .staff-preview{display:flex;flex-direction:column;align-items:stretch;text-align:center;min-height:0;max-width:none;grid-column:auto;border-radius:8px;background:#1a1e18}
+.overview-staff .staff-preview img{width:100%;height:clamp(170px,20vw,265px);min-height:0;object-fit:contain;object-position:center;background:#111510}
+.overview-staff .staff-preview>div{padding:19px 14px 22px;align-self:stretch;display:flex;flex-direction:column;gap:7px;flex:1;justify-content:center}
+.overview-staff .staff-preview .eyebrow{margin:0;font-size:10px;letter-spacing:.05em}
+.overview-staff .staff-preview h3{font-size:clamp(17px,1.7vw,22px);margin:0;line-height:1.25;letter-spacing:-.02em}
+.overview-staff .staff-preview p{font-size:13px;margin:0}
+.overview-staff .staff-preview:hover{border-color:var(--gold)}
+.alumni-grid{max-width:870px;margin:0 auto}
+.alumni-grid .card-item{min-width:0}
+.alumni-grid .collect-card{width:100%}
+.alumni-grid .card-item>.text-btn{display:table;margin:10px auto 0}
+.overview-events,.season-overview{gap:var(--grid-gap);align-items:stretch}
+.overview-events .panel{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;min-height:230px}
+.overview-events .panel h3{font-size:22px;letter-spacing:-.02em;margin:0}
+.overview-events .event-preview img{width:100%;max-height:130px;object-fit:contain;background:#111510;border-radius:5px}
+.overview-events .event-preview p{margin:8px 0 0}
+.season-overview .season-link{grid-template-columns:1fr;gap:0;text-align:center}
+.season-overview .season-link img{width:100%;height:clamp(125px,17vw,220px);object-fit:contain;background:#101411}
+.season-overview .season-link>div{padding:20px}
+.season-overview .season-link h3,main>.section .season-card h2{font-size:clamp(24px,2.7vw,36px);letter-spacing:-.025em}
+.season-overview .season-link .eyebrow{font-size:10px;margin-bottom:7px}
+.overview-section .gallery-grid,main>.section .gallery-grid{gap:var(--grid-gap);margin:0}
+.overview-section .gallery-card,main>.section .gallery-card{display:flex;flex-direction:column;text-align:center;border-radius:8px}
+.overview-section .gallery-card img,main>.section .gallery-card img{aspect-ratio:3/2;width:100%;height:auto;object-fit:contain;background:#111510}
+.overview-section .gallery-card span,main>.section .gallery-card span{font-size:14px;padding:15px;margin-top:auto}
+.overview-section .faq,main>.section .faq{max-width:760px;margin-inline:auto}
+.overview-section.home-band{display:flex;flex-direction:column;gap:0;align-items:center;text-align:center;background:radial-gradient(ellipse at center,#25291d,#101311 70%)}
+.overview-section.home-band .editorial-title{margin-bottom:24px}
+.overview-section.home-band .actions{justify-content:center}
+main>.section .season-grid{gap:var(--grid-gap)}
+main>.section .season-card{display:flex;flex-direction:column;text-align:center}
+main>.section .season-card>img{aspect-ratio:16/9;object-fit:contain;background:#111510}
+main>.section .season-card>div{display:flex;flex:1;flex-direction:column;align-items:center}
+main>.section .season-card .btn{margin-top:auto}
+main>.section>.actions{justify-content:center;margin-top:24px}
+main>.section .review{max-width:760px;margin-inline:auto}
+main>.section>.text-btn{display:table;margin:24px auto 0}
+main>.section .branch-grid{gap:var(--grid-gap)}
+main>.section .search-panel{gap:var(--grid-gap)}
+main>.section .match-panel{max-width:760px;margin:0 auto}
+main>.section .filters{justify-content:center}
+main>.section .staff-banner{margin-bottom:20px}
+main>.section .staff-banner h3{font-size:clamp(18px,2vw,24px)}
+.site-footer{column-gap:var(--grid-gap);padding-inline:max(var(--gutter),calc((100% - var(--content))/2))}
+.site-footer .footer-links{align-content:start}
+.site-footer>div:last-of-type{align-content:start}
+.site-header nav a{position:relative}
+.site-header nav a.active:after{content:'';position:absolute;left:0;right:0;bottom:-8px;height:1px;background:var(--gold)}
+.film-copy h1,.film-screen.team-shot .film-copy h1{font-size:clamp(38px,4.2vw,61px);letter-spacing:-.035em;font-weight:600}
+.film-copy p:not(.eyebrow){font-size:clamp(14px,1.25vw,17px)}
+@media(max-width:900px){
+ .overview-nav{justify-content:flex-start}
+ .overview-section .program-grid,main>.section .program-grid,.overview-section .branch-grid,.overview-section .gallery-grid,.overview-staff,.alumni-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .site-header nav a.active:after{bottom:4px;left:8px;right:8px}
+}
+@media(max-width:650px){
+ .overview-section .split-feature,main>.section .split-feature{grid-template-columns:1fr}
+ .overview-section .split-feature>div,main>.section .split-feature>div{padding:0}
+ .overview-section .program-grid,main>.section .program-grid,.overview-section .branch-grid,.overview-section .gallery-grid,.overview-staff,.alumni-grid{grid-template-columns:1fr}
+ .overview-section .program-grid .panel,main>.section .program-grid .panel,.overview-section .branch-grid .panel{align-items:center;text-align:center}
+ .overview-section .split-feature .actions{justify-content:center}
+ .overview-section .split-feature>div,main>.section .split-feature>div{text-align:center}
+ .overview-staff .staff-preview img{height:220px}
+ .alumni-grid{max-width:285px}
+ .overview-section .editorial-title{margin-bottom:26px}
+ .overview-section .gallery-grid,.overview-staff{max-width:460px;margin-inline:auto}
+ .overview-events,.season-overview{grid-template-columns:1fr}
+ .overview-events .panel{min-height:0}
+ .overview-events .event-preview img{max-height:170px}
+ .season-overview .season-link img{height:160px}
+ .film-copy h1,.film-screen.team-shot .film-copy h1{font-size:clamp(32px,8.5vw,42px)}
+ .editorial-title h1,.editorial-title h2{font-size:clamp(23px,6vw,29px)}
+ .title-axis{grid-template-columns:minmax(8px,1fr) minmax(0,auto) minmax(8px,1fr);gap:12px}
+ .page-heading.editorial-title h1{gap:12px}
+ .site-footer{text-align:center}
+ .site-footer .brand{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.title-pending,.title-visible{opacity:1;transform:none;animation:none}}
+/* Three equal portrait cards on wide screens; retain touch/arrow navigation on phones. */
+.home-overview .alumni-grid{display:block;width:100%;max-width:870px}
+.home-overview .alumni-grid .rail-item{flex-basis:calc((100% - 32px)/3)}
+.home-overview .alumni-grid .card-rail{padding-inline:0}
+@media(max-width:650px){
+ .home-overview .alumni-grid{max-width:460px}
+ .home-overview .alumni-grid .rail-item{flex-basis:calc((100% - 12px)/2)}
+ .overview-staff .staff-preview{display:grid;grid-template-columns:38% minmax(0,1fr);align-items:stretch}
+ .overview-staff .staff-preview img{height:150px;min-height:0}
+ .overview-staff .staff-preview>div{align-self:stretch;padding:13px 10px}
+ .overview-staff .staff-preview h3{font-size:17px}
+}
+.overview-events .panel{justify-content:flex-start;gap:12px}
+.overview-events .match-preview-teams,.overview-events .event-preview img{height:clamp(112px,12vw,166px);min-height:0;max-height:none;flex-shrink:0;border-radius:5px}
+.overview-events .match-preview-teams{background:radial-gradient(ellipse,#292e22,#111510 80%)}
+.overview-events .match-preview-teams img{clip-path:polygon(50% 0,98% 17%,96% 59%,87% 78%,50% 99%,14% 78%,3% 60%,1% 17%)}
+.overview-events .event-preview img{object-fit:cover;object-position:center 55%}
+.overview-events .event-preview>div{display:flex;flex-direction:column;align-items:center;flex:1}
+.overview-events .event-preview .text-btn{margin-top:auto}
+.overview-events .match-preview>.text-btn{margin-top:auto}
+.home-overview .alumni-grid .card-info strong{display:grid;align-content:center;min-height:2.4em;line-height:1.2}
+.home-overview .alumni-grid .card-info p{min-height:2.8em;display:grid;align-content:center}
+.overview-staff .staff-preview img{background:radial-gradient(ellipse at center,#282b22,#111510 76%)}
+@media(min-width:651px){.home-overview .alumni-grid .rail-controls{display:none}}
+@media(max-width:650px){
+ .overview-section .split-feature .actions,.overview-section.home-band .actions{display:grid;grid-template-columns:1fr;width:min(100%,290px);margin-inline:auto}
+ .overview-section .split-feature .actions .btn,.overview-section.home-band .actions .btn{width:100%}
+}

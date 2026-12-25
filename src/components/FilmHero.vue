@@ -3,9 +3,9 @@ import {ref,computed,onMounted,onUnmounted,inject} from 'vue'
 import {img} from '../data'
 const book=inject('book'),root=ref(null),screen=ref(null),progress=ref(0)
 const scenes=[
- {label:'ФК ФОРСА · МОСКВА',title:'До первого',accent:'свистка.',desc:'Момент, когда весь мир замирает. А твоя команда делает первый шаг.',photo:'tunnel.webp',name:'Тоннель'},
- {label:'СТАДИОН · МОМЕНТ НАСТУПИЛ',title:'Весь мир',accent:'на поле.',desc:'Одна игра. Бесконечное число возможностей. Почувствуй энергию футбола.',photo:'stadium.webp',name:'Стадион'},
- {label:'ОДНА КОМАНДА · ОДНА ЦЕЛЬ',title:'Наша',accent:'команда.',desc:'Одиннадцать позиций. Одна цель. Вместе — Форса.',photo:'team-xi.webp',name:'Команда'}
+ {label:'ФК ФОРСА · МОСКВА',title:'До первого',accent:'свистка',desc:'Первый шаг к большому футболу.',photo:'tunnel.webp',name:'Тоннель'},
+ {label:'СТАДИОН · МОМЕНТ НАСТУПИЛ',title:'Игра',accent:'начинается',desc:'Тренировки, матчи и командный дух.',photo:'stadium.webp',name:'Стадион'},
+ {label:'ОДНА КОМАНДА · ОДНА ЦЕЛЬ',title:'Наша',accent:'команда',desc:'Одна команда. Одна цель.',photo:'team-xi.webp',name:'Команда'}
 ]
 const current=ref(0),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,active=computed(()=>scenes[current.value]);let raf=0
 function measure(){raf=0;if(!root.value||reduced)return;const rect=root.value.getBoundingClientRect(),travel=Math.max(1,root.value.offsetHeight-screen.value.offsetHeight);progress.value=Math.min(1,Math.max(0,(-rect.top+parseFloat(getComputedStyle(screen.value).top||0))/travel));current.value=Math.min(2,Math.floor(progress.value*3))}

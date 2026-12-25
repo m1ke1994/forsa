@@ -1,1 +1,1 @@
-<template><section class="section page-intro"><div class="page-heading"><h1>Страница <em>вне игры.</em></h1><p>Такой страницы нет.</p><RouterLink class="btn gold" to="/">На главную</RouterLink></div></section></template>
+<template><section class="section page-intro"><div class="page-heading editorial-title" v-reveal><h1>Страница не найдена</h1><p>Такой страницы нет.</p><RouterLink class="btn gold" to="/">На главную</RouterLink></div></section></template>
