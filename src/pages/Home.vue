@@ -3,9 +3,9 @@ import {inject} from 'vue'
 import FilmHero from '../components/FilmHero.vue'
 import SectionTitle from '../components/SectionTitle.vue'
 import Walkout from '../components/Walkout.vue'
-import CardRail from '../components/CardRail.vue'
-import PersonCard from '../components/PersonCard.vue'
-import {alumni,branches,staff} from '../data'
+import AlumniShowcase from '../components/AlumniShowcase.vue'
+import ReviewsShowcase from '../components/ReviewsShowcase.vue'
+import {branches,staff} from '../data'
 const book=inject('book'),profile=inject('profile')
 const programs=[['3–5','Первые шаги','Координация и игры с мячом.'],['6–9','Школа игры','Техника, пас и взаимодействие.'],['10–16','Игровое мышление','Тактика, решения и командные матчи.']]
 const gallery=[['gallery1.webp','Командная игра'],['gallery2.webp','В борьбе за мяч'],['gallery3.webp','Эмоции матча']]
@@ -14,7 +14,7 @@ const gallery=[['gallery1.webp','Командная игра'],['gallery2.webp',
   <FilmHero/>
   <div class="home-overview">
     <nav class="overview-nav" aria-label="Разделы главной страницы">
-      <a href="#academy">Академия</a><a href="#squad">Команда</a><a href="#coaches">Тренеры</a><a href="#alumni">Воспитанники</a><a href="#matches">Матчи</a><a href="#seasons">Сезоны</a><a href="#locations">Филиалы</a><a href="#media">Медиа</a><a href="#parents">Родителям</a>
+      <a href="#academy">Академия</a><a href="#squad">Команда</a><a href="#coaches">Тренеры</a><a href="#alumni">Воспитанники</a><a href="#matches">Матчи</a><a href="#seasons">Сезоны</a><a href="#locations">Филиалы</a><a href="#media">Медиа</a><a href="#reviews">Отзывы</a><a href="#parents">Родителям</a>
     </nav>
     <section id="academy" class="section overview-section academy-overview">
       <SectionTitle title="Академия" description="Тренировки для детей от 3 до 16 лет в Москве."/>
@@ -33,7 +33,7 @@ const gallery=[['gallery1.webp','Командная игра'],['gallery2.webp',
     </section>
     <section id="alumni" class="section overview-section">
       <SectionTitle title="Воспитанники клуба"/>
-      <div class="alumni-grid"><CardRail :items="alumni" label="Карточки воспитанников" v-slot="{item}"><PersonCard :person="item" kind="alumni" @profile="p=>profile(p,alumni)"/></CardRail></div><RouterLink to="/academy" class="text-btn">Больше об академии →</RouterLink>
+      <AlumniShowcase/><RouterLink to="/academy" class="text-btn">Больше об академии →</RouterLink>
     </section>
     <section id="matches" class="section overview-section">
       <SectionTitle title="Матчи и события" description="Встречи, сборы и жизнь клуба."/>
@@ -51,6 +51,7 @@ const gallery=[['gallery1.webp','Командная игра'],['gallery2.webp',
       <SectionTitle title="Фотогалерея"/>
       <div class="gallery-grid"><RouterLink v-for="[photo,title] in gallery" :key="photo" class="gallery-card" to="/media"><img :src="'/images/'+photo" :alt="title" width="1000" height="667" loading="lazy"><span>{{title}} →</span></RouterLink></div><RouterLink to="/media" class="text-btn">Вся галерея →</RouterLink>
     </section>
+    <section id="reviews" class="section overview-section"><SectionTitle title="Отзывы родителей" description="Что семьи рассказывают о тренировках и жизни клуба."/><ReviewsShowcase/></section>
     <section id="parents" class="section overview-section"><SectionTitle title="Родителям"/><details class="faq"><summary>С какого возраста можно заниматься?</summary><p>Группы для детей от 3 до 16 лет.</p></details><details class="faq"><summary>Сколько стоит пробная тренировка?</summary><p>Первая тренировка бесплатна. Стоимость дальнейших занятий уточняйте в клубе.</p></details><details class="faq"><summary>Что взять с собой?</summary><p>Удобная спортивная одежда, обувь и вода.</p></details><RouterLink to="/academy" class="text-btn">Все вопросы →</RouterLink></section>
     <section class="section home-band overview-section"><SectionTitle title="Первая тренировка" description="Выберите удобную площадку и присоединяйтесь к команде."/><div class="actions"><RouterLink class="btn outline" to="/locations">Найти площадку</RouterLink><button class="btn gold" @click="book()">Записаться</button></div></section>
   </div>
